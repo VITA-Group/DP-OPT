@@ -44,6 +44,32 @@ openai_model_types = ['text-davinci-003']
 > :warning: **Warning:** Setting `echo` and `logprobs` simultaneously is no longer supported for certain OpenAI models.
 > However, classification inference with openai models requires both settings. Consider to host your own models, e.g., thru vLLM, instead.
 
+### OpenRouter Integration (New!)
+
+You can now use [OpenRouter](https://openrouter.ai/) to run DP-OPT **without any local models**:
+
+```bash
+# Set your OpenRouter API key
+export OPENROUTER_API_KEY="sk-or-v1-..."
+
+# Run entirely via OpenRouter - NO GPU or model downloads needed!
+python train_opt.py \
+  --use_openrouter True \
+  --openrouter_model "meta-llama/llama-3-8b-instruct" \
+  --data sst2 \
+  --ape_mode iid_ibwd \
+  --num_prompt 5 \
+  --device cpu
+```
+
+**Benefits:**
+- ✅ **No GPU required** - runs on CPU
+- ✅ **No model downloads** - no storage or bandwidth needed
+- ✅ **Test multiple models** - GPT-4, Claude, Llama, Mistral, etc.
+- ✅ **Quick start** - begin experimenting immediately
+
+See [OPENROUTER_USAGE.md](OPENROUTER_USAGE.md) for detailed documentation.
+
 **Example**: Do prompt engineer on website:
 ```shell
 pip install gradio
